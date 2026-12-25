@@ -8,8 +8,10 @@ const {chromium}=require('playwright-core'),fs=require('fs')
  await p.setViewportSize({width,height:844})
  for(const f of fs.readdirSync('.').filter(x=>x.endsWith('.html'))){
  await p.goto('file://'+process.cwd()+'/'+f)
+ const brand=f.endsWith('.en.html')?'Yijing Gomoku':'弈境五子棋'
+ if(!(await p.title()).endsWith(brand)||await p.locator('header strong a').innerText()!==brand)throw Error('Brand mismatch: '+f)
  if(f.startsWith('sdklist')){
- if(await p.locator('details').count()!=41)throw Error(f)
+ if(await p.locator('details').count()!==require('./catalog.json').length)throw Error(f)
  await p.locator('summary').first().click()
  await p.locator('details').evaluateAll(ds=>ds.forEach(d=>d.open=true))
  }
