@@ -17,13 +17,34 @@ for name,ver,owner,repo,kind in [
  url='https://developer.android.com/jetpack/androidx/releases/'+repo if owner=='Google' else 'https://github.com/'+owner+'/'+repo
  assert ver in v or ':'+ver+'"' in lib
  rows.append(['Android',name,v.get(ver,ver),owner,url,kind])
+# Verify the published versions against the resolved release configuration.
+aliases = {key.replace('-', '.'): module for key, module in re.findall(
+ r'^(\S+) = \{ module = "([^"]+)"', (android/'gradle/libs.versions.toml').read_text(), re.M)}
+direct = {aliases[x[5:]] if x.startswith('libs.') else x.strip('"').rsplit(':',1)[0]
+          for x in re.findall(r'^\s*implementation\(([^)]+)\)', lib, re.M)}
+locked = {}
+for line in (android/'app/gradle.lockfile').read_text().splitlines():
+ coordinate, _, scopes = line.partition('=')
+ if 'releaseRuntimeClasspath' in scopes.split(','):
+  module, version = coordinate.rsplit(':', 1)
+  locked[module] = version
+modules = ['androidx.core:core-ktx','androidx.appcompat:appcompat',
+ 'androidx.lifecycle:lifecycle-runtime-ktx','androidx.lifecycle:lifecycle-viewmodel-ktx',
+ 'androidx.viewpager2:viewpager2','androidx.room:room-runtime','androidx.room:room-ktx',
+ 'com.google.android.material:material','io.github.scwang90:refresh-layout-kernel',
+ 'com.squareup.okhttp3:okhttp','com.github.bumptech.glide:glide','com.airbnb.android:lottie',
+ 'org.jetbrains.kotlinx:kotlinx-serialization-json','org.jetbrains.kotlinx:kotlinx-coroutines-android']
+assert direct == set(modules), direct ^ set(modules)
+assert len(rows) == len(modules)
+for module, row in zip(modules, rows):
+ assert locked[module] == row[2], (module, locked[module], row[2])
 pods=dict(re.findall(r"pod '([^/']+)(?:/[^']+)?', :git => 'https://github.com/(.+?)\.git'",(ios/'Podfile').read_text()))
 pods.update(MarqueeLabel='cbpowell/MarqueeLabel',SDCycleScrollView='gsdios/SDCycleScrollView')
 versions=dict(re.findall(r'^  - ([^ /]+)(?:/\S+)? \(([0-9.]+)\)',(ios/'Podfile.lock').read_text(),re.M))
 assert pods.keys()==versions.keys(),pods.keys()^versions.keys()
 for name,ver in sorted(versions.items()):
  repo=pods[name]
- kind={'Alamofire':'net','Moya':'net','GRDB.swift':'db','DeviceKit':'device','Localize-Swift':'lang','JLRoutes':'route','PermissionsKit':'camera','SDWebImage':'image','SwiftyJSON':'json','UICKeyChainStore':'key','JKSwiftExtension':'task'}.get(name,'keyboard' if name.startswith('IQ') else 'ui')
+ kind={'Alamofire':'net','Moya':'net','GRDB.swift':'db','DeviceKit':'device','Localize-Swift':'lang','JLRoutes':'route','SDWebImage':'image','SwiftyJSON':'json','UICKeyChainStore':'key','JKSwiftExtension':'task'}.get(name,'keyboard' if name.startswith('IQ') else 'ui')
  rows.append(['iOS',name,ver,repo.split('/')[0],'https://github.com/'+repo,kind])
 (here/'catalog.json').write_text(json.dumps(rows,indent=2)+'\n')
 print(len(rows))

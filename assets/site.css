@@ -41,3 +41,14 @@ article,#play{margin:30px auto}h2{font-size:22px}
 dl{display:block}dd{margin-bottom:12px}dt{font-size:14px}
 }
 aside{display:flex;justify-content:flex-end;gap:22px;margin:-8px 0 15px;font-size:15px}aside [aria-current]{color:#983626}
+aside{flex-wrap:wrap;gap:6px 18px}
+aside a,footer a,nav a,article a{display:inline-flex;align-items:center;min-height:44px}
+article h1{margin-bottom:16px}
+article section{border-top:1px solid #b39c744f;padding:18px 0;scroll-margin-top:12px}
+article section h2{margin:0;line-height:1.4}
+article section p:last-child{margin-bottom:0}
+.delete{color:#83391e;text-decoration:underline;text-underline-offset:5px}
+article>.delete{margin-bottom:20px}
+article a{max-width:100%}
+section:target{background:#fff7e96b}
+@media(max-width:700px){aside{justify-content:flex-start;gap:0 14px}article h1{font-size:32px}}

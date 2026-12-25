@@ -241,14 +241,6 @@
   ],
   [
     "iOS",
-    "MBProgressHUD",
-    "1.2.0",
-    "jdg",
-    "https://github.com/jdg/MBProgressHUD",
-    "ui"
-  ],
-  [
-    "iOS",
     "MJRefresh",
     "3.7.9",
     "CoderMJLee",
@@ -270,14 +262,6 @@
     "Moya",
     "https://github.com/Moya/Moya",
     "net"
-  ],
-  [
-    "iOS",
-    "PermissionsKit",
-    "11.0.0",
-    "sparrowcode",
-    "https://github.com/sparrowcode/PermissionsKit",
-    "camera"
   ],
   [
     "iOS",
