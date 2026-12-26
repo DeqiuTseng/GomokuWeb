@@ -22,7 +22,7 @@ const {chromium}=require('playwright-core'),fs=require('fs')
  await p.locator('summary').first().click()
  await p.locator('details').evaluateAll(ds=>ds.forEach(d=>d.open=true))
  }
- if(!await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&!document.scripts.length&&!document.body.innerText.includes('undefined')))throw Error(f+width)
+ if(!await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&Array.from(document.scripts).every(s=>s.src.endsWith("/assets/landing.js"))&&!document.body.innerText.includes('undefined')))throw Error(f+width)
  const links=await p.locator('a').evaluateAll(as=>as.map(a=>a.getAttribute('href')))
  for(const href of links){
    if(href==='mailto:deqiutseng@gmail.com'||href.startsWith('https://'))continue
@@ -39,6 +39,21 @@ const {chromium}=require('playwright-core'),fs=require('fs')
  if(f.startsWith('privacy')&&!await p.locator('#delete').isVisible())throw Error(f)
  if(width===390&&process.env.PREVIEW_DIR)await p.screenshot({path:process.env.PREVIEW_DIR+'/'+f+'.png'})
  if(f.startsWith('index') && !await p.locator('#support a[href="mailto:deqiutseng@gmail.com"]').isVisible())throw Error(f+' support')
+ if(f.startsWith('index')){
+   if(width!==320&&process.env.HOME_SHOTS)await p.screenshot({fullPage:true,path:process.env.HOME_SHOTS+'/'+width+'-'+f+'.png'})
+   for(const btn of await p.locator('.choices button').all()){
+     await btn.click()
+     await p.locator('.phone img').evaluate(img=>img.decode())
+   }
+   for(let i=0;i<3;i++){
+     await p.click('#hint')
+     await p.click('.hint')
+     if(await p.locator('.win').count()!==5)throw Error('win')
+     await p.click('#reset')
+     if(await p.locator('.win').count())throw Error('reset')
+     await p.click('#next')
+   }
+ }
  passed++
  }
  }
