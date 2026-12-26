@@ -38,6 +38,7 @@ const {chromium}=require('playwright-core'),fs=require('fs')
  }
  if(f.startsWith('privacy')&&!await p.locator('#delete').isVisible())throw Error(f)
  if(width===390&&process.env.PREVIEW_DIR)await p.screenshot({path:process.env.PREVIEW_DIR+'/'+f+'.png'})
+ if(f.startsWith('index') && !await p.locator('#support a[href="mailto:deqiutseng@gmail.com"]').isVisible())throw Error(f+' support')
  passed++
  }
  }
