@@ -1,6 +1,6 @@
 // Each section has a stable anchor, a heading and one or more bilingual paragraphs.
 const contact = 'deqiutseng@gmail.com'
-const identity = '弈境五子棋由个人开发者曾求求提供，发行范围为中国大陆以外的地区。应用服务数据存放在新加坡。生效日期为 2026 年 12 月 25 日。|Yijing Gomoku is provided by individual developer 曾求求 and distributed outside mainland China. App service data is stored in Singapore. Effective December 25, 2026.'
+const identity = '弈境五子棋由个人开发者曾求求提供，发行范围为中国大陆以外的地区。应用服务数据存放在中国北京。生效日期为 2026 年 12 月 25 日。|Yijing Gomoku is provided by individual developer 曾求求 and distributed outside mainland China. App service data is stored in Beijing, China. Effective December 25, 2026.'
 const privacy = [
  ['scope','适用范围与联系方式|Scope and contact',identity,
  '本政策说明 Android、iOS 应用及说明网页如何处理信息。隐私咨询、权利申请和账号注销均可联系下方邮箱。|This policy covers the Android and iOS apps and these information pages. Contact the address below for privacy questions, rights requests or account deletion.',contact],
@@ -10,7 +10,7 @@ const privacy = [
  '注销完成后不能再登录原账号。个人资料、云端个人棋谱和残局进度会清理，旧会话失效。重新注册不能恢复旧资料。离线设备可能需重新联网才能同步清理。|Once deletion is complete, the old account can no longer sign in. Sessions are revoked and the profile, personal cloud records and puzzle progress are cleared. Registering again does not restore them. Offline devices may need to reconnect to apply cleanup.'],
  ['retention','保留范围与期限|What remains and for how long',
  '为保留对手的对局历史、有效计分及防止重复导入或恢复已注销数据，对手的棋谱副本和结果、必要的内部标识、导入归属及注销标记可能保留。对手副本中的原昵称会被替换。|Opponent copies and results, internal identifiers, import ownership and deletion markers may remain to preserve game history and valid scores, prevent duplicate imports and prevent restoration of deleted data. Your original nickname is replaced in opponent copies.',
- '上线前拟定目标：注销后 30 天内清理在线个人资料和个人云谱，备份最多 90 天轮换。这些目标仍需部署验证。对局留存、日志、反馈与防重复记录的具体期限待确认。|Proposed targets are to clear online profiles and personal cloud records within 30 days of deletion and rotate backups within 90 days. Deployment verification is pending. Retention periods for remaining game data, logs, correspondence and duplicate prevention records are not yet final.'],
+ '备份按轮换计划覆盖。恢复备份时会核对注销标记，防止已注销账号重新启用。对局结果、运行日志、反馈邮件和防重复记录的保留时间因用途而异。如需查询具体记录的处理情况，请联系开发者。|Backups are rotated. During restoration, deletion markers are checked to prevent deleted accounts from being reactivated. Retention varies by purpose for game results, operational logs, feedback emails and duplicate prevention records. Contact the developer about specific records.'],
  ['offline','游客与本机数据|Guest and on-device data',
  '本地双人、人机练习和残局无需注册。设备保存设置、续局、棋谱和学习进度。可在棋谱中删除个人记录。卸载可能导致未同步的记录丢失。|Play locally, practice against the computer or solve puzzles without registering. Preferences, unfinished games, records and progress are saved on the device. Delete personal records in Records. Uninstalling may erase unsynced data.'],
  ['account','注册、登录与验证|Accounts and verification',
@@ -24,12 +24,12 @@ const privacy = [
  'Android 使用网络权限连接服务。iOS 使用系统网络能力。当前版本使用内置头像，不要求相机、麦克风、定位、通讯录、相册或通知权限。应用内计时和本机缓存整理会使用系统计时或文件时间信息。|Android requests internet access. iOS uses system networking. The current version uses built-in avatars and does not request camera, microphone, location, contacts, photo library or notification access. Timers and local cache management use system timing or file timestamps.',
  '反馈功能可复制联系邮箱或打开系统邮件应用。是否发送、正文及附件由你决定。发送后，开发者可收到发件地址及所发内容。|Feedback lets you copy the contact address or open your email app. You decide whether to send and what to include. The developer receives your sender address and any content you send.'],
  ['providers','服务提供方与跨境处理|Providers and international processing',
- '账号由服务端认证组件 Kratos 处理。正式邮件服务拟使用 Resend 投递收件地址对应的验证码和安全邮件。说明网页使用 GitHub Pages。网络通信涉及 IP 地址等连接信息，外部网站按各自政策处理访问。|The server uses Kratos for authentication. Resend is planned for delivering verification and security messages and will process recipient addresses and message content. GitHub Pages hosts these pages. Network connections involve IP addresses. External sites handle requests under their own policies.',
- '应用服务日志用于排查故障，包含请求编号、方法、路由类别、响应状态和耗时。托管服务商、第三方服务处理地区、跨境安排及各处理活动的依据仍需结合发行地区核实。|Service diagnostics include request IDs, methods, route categories, status and duration for troubleshooting. Hosting providers, third-party processing locations, international transfers and processing grounds remain subject to launch-region review.'],
+ '应用后端和说明网页由阿里云北京服务器托管。Kratos 处理账号认证。我们通过 Resend 发送验证码和安全邮件，向其提供收件地址和邮件内容。邮件投递可能涉及中国境外的数据处理。|Alibaba Cloud hosts the application backend and these pages in Beijing, China. Kratos handles authentication. We share the recipient address and message content with Resend to deliver verification codes and security emails. Mail delivery may involve processing outside China.',
+ '网络连接涉及 IP 地址。应用服务日志用于排查故障，包含请求编号、方法、路由类别、响应状态和耗时。访问外部网站时，请查看该网站的隐私政策。|Network connections involve IP addresses. Application logs used for troubleshooting include request identifiers, methods, route categories, response status and duration. External sites have their own privacy policies.'],
  ['choices','你的选择和权利|Your choices and rights',
  '可在「我的」查看账号、修改昵称或进入账号设置换绑邮箱。要申请查阅、复制、更正、删除、限制处理或撤回已给出的同意，可写明申请事项并发邮件。核实身份时仅提供必要信息。撤回可能影响相应功能。|View your account, edit your nickname or change your email from Me. To request access, a copy, correction, deletion, restriction or withdrawal of consent, email us with your request. Share only what is necessary to verify identity. Withdrawal may affect the relevant feature.',contact],
  ['children','未成年人和政策更新|Children and updates',
- '未成年人请与监护人一起阅读。监护人可联系我们核查或删除误提交的信息。儿童用户的适用范围、监护人同意和专门保护措施须在相关地区发行前确认。重要变更将在生效前提示并更新日期。|Minors should read this with a guardian. Guardians can ask us to check or remove information submitted in error. Eligibility, guardian consent and safeguards for children must be determined before release in relevant regions. Material changes will be announced before they take effect.']
+ '未成年人请与监护人一起阅读，并遵守所在地关于年龄和监护人同意的要求。监护人可联系我们核查或删除误提交的信息。重要变更将在生效前提示并更新日期。|Minors should read this with a guardian and follow local requirements for age and guardian consent. Guardians can ask us to check or remove information submitted in error. Material changes will be announced before they take effect.']
 ]
 const terms = [
  ['scope','服务与适用范围|Service and scope',identity,

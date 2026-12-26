@@ -34,7 +34,7 @@ const {chromium}=require('playwright-core'),fs=require('fs')
  if(!links.includes('privacy'+suffix+'#delete'))throw Error(f+' deletion link')
  if(/^(terms|privacy)/.test(f)){
    const body=await p.locator('article').innerText()
-   for(const term of ['曾求求','2026',suffix==='.en.html'?'Singapore':'新加坡','deqiutseng@gmail.com'])if(!body.includes(term))throw Error(f+' missing '+term)
+   for(const term of ['曾求求','2026',suffix==='.en.html'?'Beijing, China':suffix==='.zh-Hant.html'?'中國北京':'中国北京','deqiutseng@gmail.com'])if(!body.includes(term))throw Error(f+' missing '+term)
  }
  if(f.startsWith('privacy')&&!await p.locator('#delete').isVisible())throw Error(f)
  if(width===390&&process.env.PREVIEW_DIR)await p.screenshot({path:process.env.PREVIEW_DIR+'/'+f+'.png'})
