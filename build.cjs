@@ -1,5 +1,6 @@
 const fs=require('fs'),tw=require('opencc-js').Converter({from:'cn',to:'tw'}),catalog=require('./catalog.json')
 const {contact,privacy,terms}=require('./documents.cjs')
+const {landing,musicToggle}=require('./landing.cjs')
 const pages=['index','privacy','sdklist','terms']
 for(const lang of ['zh-Hans','zh-Hant','en']){
  const t=s=>lang==='en'?s.split('|')[1]:lang==='zh-Hant'?tw(s.split('|')[0]).replaceAll('用戶協議','使用者協議').replaceAll('用戶','使用者').replaceAll('賬號','帳號').replaceAll('登錄','登入').replaceAll('郵箱','信箱').replaceAll('視頻','影片').replaceAll('「註銷帳號」','「刪除帳號」'):s.split('|')[0]
@@ -25,8 +26,14 @@ for(const lang of ['zh-Hans','zh-Hant','en']){
  const desc=['与身边的人轮流落子，共用一部设备。|Take turns on one device.','从三档难度中选择适合自己的对手。|Choose from three difficulty levels.','选择自由或禁手规则，与在线棋友对弈。|Match under freestyle or forbidden-move rules.','把房间码发给朋友，约好时间开局。|Share a room code with a friend.','从关键局面出发，借助提示复盘解法。|Find the next move with hints and solutions.']
  for(let i=0;i<pages.length;i++){
  const link=j=>'<a '+(i===j?'aria-current="page"':'')+' href="'+file(j)+'">'+names[j]+'</a>'
- const top='<header><strong>'+link(0)+' <b>棋</b></strong><nav>'+['zh-Hans','zh-Hant','en'].map((l,j)=>'<a href="'+file(i,l)+'" hreflang="'+l+'" '+(l===lang?'aria-current="page"':'')+'>'+['简','繁','EN'][j]+'</a>').join('')+'</nav></header><aside>'+link(1)+link(3)+link(2)+'</aside>'
- const home=require('./landing.cjs')({t,lang,modes,desc})
+ const languages=['zh-Hans','zh-Hant','en'].map((l,j)=>'<a href="'+file(i,l)+'" hreflang="'+l+'" '+(l===lang?'aria-current="page"':'')+'>'+['简','繁','EN'][j]+'</a>').join('')
+ const top=i
+  ? `<header><strong>${link(0)} <b>棋</b></strong><nav>${languages}</nav></header><aside>${link(1)+link(3)+link(2)}</aside>`
+  : `<header><strong>${link(0)}</strong>
+ <button id="toggle" aria-label="${t('菜单|Menu')}" aria-expanded="false" aria-controls="links">☰</button>
+ <nav id="links"><a href="#play">${t('玩法|Modes')}</a><a href="#try">${t('试弈|Puzzle')}</a><a href="#support">${t('支持|Support')}</a>${languages}</nav>
+ ${musicToggle(t)}</header>`
+ const home=i?'':landing({t,lang,modes,desc})
  const support='<section id="support"><h2>'+t('技术支持|Technical support')+'</h2><p>'+t('遇到问题时，请在邮件中说明手机型号、系统版本和遇到问题的步骤。请勿发送密码或验证码。|Tell us your device model, operating system version and the steps that led to the issue. Never send passwords or verification codes.')+'</p><a href="mailto:'+contact+'">'+contact+'</a></section>'
  const sections=i===1?privacy:terms
  const deletion='<a class="delete" href="'+file(1)+'#delete">'+t('申请注销账号|Request account deletion')+'</a>'
@@ -37,6 +44,6 @@ for(const lang of ['zh-Hans','zh-Hant','en']){
  }).join('')
  const intro='<p class="notice">'+t('点击组件可查看版本、维护方和可能接触的信息。所列为组件能力与使用场景，集成不等于已调用。没有为这些库配置独立的广告或跟踪上报。|Expand a component to review its version, maintainer and potential data access. Listed capabilities do not mean a library is active. These libraries are not configured for independent advertising or tracking reports.')+'</p>'
  const body=i===2?intro+'<p>'+t('按 Android 应用直接运行依赖与 iOS Podfile.lock 整理，同一组件的子模块合并。不含构建、测试工具和 Android 的全部间接依赖。|Based on direct Android runtime dependencies and the iOS Podfile.lock, grouping subspecs. Build and test tools are excluded. Android transitive dependencies are not exhaustively listed.')+'</p><a href="#Android">Android ↓</a>　　 <a href="#iOS">iOS ↓</a>'+list('Android')+list('iOS'):doc
- fs.writeFileSync(file(i),'<!doctype html><html lang="'+lang+'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+(i?names[i]+' · ':'')+names[0]+'</title><link rel="stylesheet" href="assets/site.css">'+(i?'':'<link rel="stylesheet" href="assets/landing.css"><script defer src="assets/landing.js"></script>')+'<body>'+(i?top:top.split('<aside>')[0].replace('<nav>', '<button id="toggle" aria-label="'+t('菜单|Menu')+'" aria-expanded="false" aria-controls="links">☰</button><nav id="links"><a href="#play">'+t('玩法|Modes')+'</a><a href="#try">'+t('试弈|Puzzle')+'</a><a href="#support">'+t('支持|Support')+'</a>').replace('<b>棋</b>',''))+'<main>'+(i?'<article><small>'+names[0]+'　 /　 '+t('服务信息|Service information')+'</small><h1>'+names[i]+'</h1>'+(i===1?deletion:'')+body+'</article>':home+support)+'</main><footer>'+link(0)+link(1)+link(3)+link(2)+deletion+'</footer></body></html>')
+ fs.writeFileSync(file(i),'<!doctype html><html lang="'+lang+'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+(i?names[i]+' · ':'')+names[0]+'</title><link rel="stylesheet" href="assets/site.css">'+(i?'':'<link rel="stylesheet" href="assets/landing.css"><script defer src="assets/landing.js"></script>')+'<body>'+top+'<main>'+(i?'<article><small>'+names[0]+'　 /　 '+t('服务信息|Service information')+'</small><h1>'+names[i]+'</h1>'+(i===1?deletion:'')+body+'</article>':home+support)+'</main><footer>'+link(0)+link(1)+link(3)+link(2)+deletion+'</footer></body></html>')
  }
 }

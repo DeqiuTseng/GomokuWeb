@@ -1,12 +1,24 @@
 body{width:100%;background:#faf4e9;color:#112e29}
 header{position:absolute;z-index:2;width:100%;padding:2% 5%;background:linear-gradient(#fffaf0cf,transparent)}
 header strong a:before{content:"";display:inline-block;background:url(logo.png) center/cover;width:1.6em;height:1.6em;vertical-align:middle;border-radius:24%;margin-right:.5em}
+header strong{margin-right:auto}
 nav{gap:2vw}
+.sound{position:relative;flex:none}
+#music{width:44px;height:44px;padding:0;display:grid;place-items:center;border-radius:50%;border:1px solid #94764580;background:#fff8e9df}
+#music[aria-pressed=true]{background:#123e3c;color:#fff4d3;border-color:#d9b56f}
+#music[aria-pressed=true] .mute{display:none}
+#music:focus-visible,.badge:focus-visible{outline:3px solid #d9b56f;outline-offset:4px}
+.sound span:not(:empty){position:absolute;top:110%;right:0;width:max-content;max-width:65vw;font-size:14px;line-height:1.4;padding:.5em 1em;background:#fff8e9;box-shadow:0 3px 12px #172d2822}
+@media(prefers-reduced-motion:no-preference){
+ #music[aria-pressed=true] .notes{transform-origin:center;animation:chime 2.8s ease-in-out infinite}
+ @keyframes chime{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(7deg) translateY(-1px)}}
+}
 section{position:relative;isolation:isolate}
-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+video{opacity:0;pointer-events:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+video.playing{opacity:1}
 .dawn,.night{display:flex;align-items:center;min-height:clamp(560px,56.25vw,1050px);background:center/cover url(01.webp);padding-left:9vw}
 .dawn>div{text-align:center}
-h1{font:900 clamp(105px,14vw,240px)/1 'STKaiti','Kaiti SC',KaiTi,serif;color:#181815;transform:rotate(-4deg);margin:0}
+h1{font:900 clamp(105px,14vw,240px)/1 'STKaiti','Kaiti SC',KaiTi,serif;color:#181815;transform:rotate(-4deg);width:max-content;margin:0 auto}
 h1 span{display:block;font:600 .21em/1.6 'Songti SC',serif;text-align:right;transform:rotate(4deg)}
 h1 .seal{width:1.1em;height:auto;vertical-align:-.2em;clip-path:inset(4% 2% 3% round 13%)}
 .dawn p,.night{font-size:clamp(20px,2vw,34px);letter-spacing:.12em}
@@ -17,7 +29,12 @@ button{color:inherit;cursor:pointer;background:none;font:inherit;border:none}
 .primary{color:#fff8e9}
 .primary .fret{stroke:#d9b56f;opacity:1}
 .primary .surface{fill:#123e3c}
-.dawn .framed{width:196px;gap:12px;font-size:1.15em}
+.hero-actions{display:flex;justify-content:center;gap:14px}
+.dawn .framed{width:162px;gap:6px;font-size:18px}
+.dawn .framed:not(.primary) .surface{fill:#fff9eacc}
+.dawn .framed:not(.primary) .fret{opacity:1;stroke:#937d57}
+.dawn .framed:hover{text-decoration:none}
+:lang(en) .hero-actions .framed{font-size:16px}
 .puzzle-actions{display:flex;align-items:center;gap:clamp(8px,1.25vw,16px)}
 #next{width:48px;flex:none}
 .framed:focus-visible,#next:focus-visible{outline:2px solid #913622;outline-offset:3px}
@@ -52,10 +69,19 @@ h2:after{content:"";display:block;width:3em;height:3px;background:currentColor;b
 @media(max-width:800px){
  .puzzle-actions .framed{width:100px;height:46px;font-size:17px}
 }
-.night{background-image:url(03.webp);min-height:45vw;color:#fff7dd}
-.end,#support,footer{text-align:center;padding:2em 5% 0}
-.end:after{margin:.4em auto}
-#support{padding:0 6% 2em;font-size:15px}
+.night,.night:target{background-image:url(03.webp);min-height:max(45vw,500px);color:#fff7dd;letter-spacing:.07em}
+.moon-copy{padding:60px 0 32px;text-shadow:0 1px 6px #03201c}
+.moon-copy p,.store figure,.store h3{margin:0}
+.store{display:flex;align-items:center;gap:clamp(24px,3vw,52px);margin-top:clamp(38px,4vw,72px);letter-spacing:normal}
+.store figure{text-align:center}
+.store figure img{display:block;outline:1px solid #d9b56f;outline-offset:4px;image-rendering:pixelated}
+.store figcaption{font-size:15px;margin-top:12px}
+.store h3{font:600 clamp(24px,2vw,36px)/1.4 'Kaiti SC',KaiTi,serif}
+.store .android-note{font-size:16px;margin-top:.6em}
+.badge{display:inline-block;margin-top:22px;vertical-align:top}
+.badge img{display:block}
+#support,footer{text-align:center;padding:2em 5%}
+#support{padding:2em 6%;font-size:15px}
 #support h2,#support h2:after{display:none}
 #support a{text-decoration:underline}
 footer{padding-bottom:2em}
@@ -64,7 +90,23 @@ footer{padding-bottom:2em}
  header{padding:14px 4%;gap:0}header strong{font-size:16px}nav{font-size:13px;gap:10px}nav a[href^="#"]{display:none}
  .dawn,.night{min-height:165vw;align-items:start;justify-content:center;padding:39vw 0 0}
  .dawn{background-image:url(02.webp)}h1{font-size:24vw}:lang(en) h1{font-size:19vw}
- .night{background-image:url(04.webp);padding-top:48vw;text-align:center;font-size:14px}
+ .night,.night:target{background-image:url(04.webp);padding:44vw 0 0;text-align:center;font-size:14px;min-height:max(165vw,520px)}
+ .moon-copy{padding:0}
+ .store{justify-content:center;margin-top:6vw;gap:6vw}
+ .store h3{font-size:clamp(19px,5vw,24px)}
+ .store figcaption{font-size:12px}
+ .store figure img{width:111px;height:111px;margin:auto}
+ .store .android-note{font-size:14px;margin-top:3px}
+ .badge{margin-top:14px}
+ .badge img{height:44px}
+ .hero-actions{gap:10px}
+ .dawn .framed{width:min(42vw,162px);font-size:16px}
+ #toggle{order:1;margin-left:6px}
+ :lang(en) .store h3{max-width:14em}
+ :lang(en) .store figure:not([hidden])+div h3{max-width:8em}
+ :lang(en) .hero-actions .framed{font-size:clamp(14px,4vw,16px)}
+ #music{background-color:#fff8e9}
+ #music[aria-pressed=true]{background-color:#123e3c}
  h2{font-size:6.3vw}h2:after{margin:.5em auto}
  #play,#try{display:flex;flex-direction:column;text-align:center;padding:10vw 3vw;overflow:hidden}
  #play>div:first-child{width:100%}
@@ -79,8 +121,20 @@ footer{padding-bottom:2em}
 }
 #toggle{display:none}
 @media(max-width:700px){
- #toggle{display:block;font-size:25px;padding:3px 10px}
+ #toggle{display:block;font-size:25px;padding:3px 10px;min-width:44px;min-height:44px}
  #links{display:none;position:absolute;right:4%;top:92%;padding:14px;background:#fffaf0;box-shadow:0 6px 18px #172d2822;font-size:16px;grid-template-columns:repeat(3,auto);text-align:center}
  #toggle[aria-expanded=true]+#links{display:grid}
  #links a[href]{display:block;padding:5px}
+}
+@media(min-width:701px) and (max-width:980px){
+ .dawn{padding-left:5vw}
+ .hero-actions{gap:10px}
+ .dawn .framed{width:146px;font-size:16px}
+ :lang(en) .hero-actions .framed{font-size:15px}
+}
+@media(max-width:355px){
+ .store{gap:14px}
+ .store figure img{width:96px;height:96px}
+ .store figure+div h3{font-size:17px}
+ .store figcaption{font-size:11px}
 }

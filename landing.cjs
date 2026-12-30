@@ -15,13 +15,28 @@ function fret(width) {
   <path d="${corner}" transform="translate(0 48) scale(1 -1)"/><path d="${corner}" transform="translate(${width} 48) scale(-1 -1)"/>
  </svg>`
 }
-module.exports=({t,lang,modes,desc})=>{
+const store='https://apps.apple.com/app/id6850765853'
+function musicToggle(t){
+ const name=t('背景音乐|Background music')
+ return `<div class="sound">
+ <button id="music" type="button" aria-label="${name}" aria-pressed="false" title="${name} · ${t('高山流水（古筝）|High Mountains and Flowing Water (guzheng)')}"
+ data-blocked="${t('点按音符继续播放|Tap the note to resume')}" data-error="${t('音乐加载失败，点按重试|Music unavailable. Tap to retry.')}">
+ <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+ <g class="notes"><path d="M8 17V6l12-3v11M8 9l12-3"/><g fill="currentColor"><ellipse cx="5.5" cy="18" rx="2.5" ry="2"/><ellipse cx="17.5" cy="15" rx="2.5" ry="2"/></g></g>
+ <path class="mute" d="M3 3l18 18"/></svg></button>
+ <span aria-live="polite"></span>
+ <audio loop preload="none" data-source="assets/gaoshan_liushui.mp3"></audio></div>`
+}
+function landing({t,lang,modes,desc}){
  const next=t('换一题|Next puzzle')
  const film=i=>`<video muted playsinline loop preload="none" aria-hidden="true" data-wide="${sources[i]}" data-small="${sources[i+1]}"></video>`
  return `<section class="dawn">${film(0)}
  <div><h1>${t('弈境|Yijing')}<span>${t('五 子 棋|Gomoku')} <img class="seal" src="assets/heading-seal.png" width="78" height="78" alt=""></span></h1>
  <p>${t('山水之间，落子成境。|A quiet place to play.')}</p>
- <a class="framed primary" href="#try">${fret(196)}${t('试下一手|Try a move')}<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18m-6-6 6 6 6-6"/></svg></a></div></section>
+ <div class="hero-actions">
+ <a class="framed primary" id="get-app" href="#download">${fret(162)}<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>${t('下载 App|Get the app')}</a>
+ <a class="framed" href="#try">${fret(162)}${t('试下一手|Try a move')}<svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18m-6-6 6 6 6-6"/></svg></a>
+ </div></div></section>
  <section id="play"><div><h2>${t('一方棋盘，五种相遇。|One board, five ways to play.')}</h2>
  <div class="choices">${modes.map((m,i)=>`<button aria-pressed="${!i}" data-img="assets/${[lang+'-1',lang+'-4','match','friend',lang+'-3'][i]}.webp"><strong>${t(m)}</strong><span>${t(desc[i])}</span></button>`).join('')}</div></div>
  <div class="phone"><img src="assets/${lang}-1.webp" alt="${t(modes[0])}"></div></section>
@@ -36,7 +51,17 @@ module.exports=({t,lang,modes,desc})=>{
    <path d="M2 6H5C11 6 13 18 19 18H22M18.5 14.5 22 18l-3.5 3.5M2 18H5Q7.5 18 10 14.6M14 9.4Q16.5 6 19 6H22M18.5 2.5 22 6l-3.5 3.5"/>
   </svg>
  </button></div></div></section>
- <section class="night">${film(2)}<div><h2>${t('每一局，都值得回味。|Every game tells a story.')}</h2>
- ${t('棋谱回放　·　收藏　·　云端同步|Replay · Favorites · Cloud sync')}</div></section>
- <h2 class="end">${t('有空，下一局。|Time for another game?')}</h2>`
+ <section class="night" id="download" aria-labelledby="download-title">${film(2)}
+ <div class="moon-copy">
+ <h2>${t('每一局，都值得回味。|Every game tells a story.')}</h2>
+ <p>${t('棋谱回放　·　收藏　·　云端同步|Replay · Favorites · Cloud sync')}</p>
+ <div class="store">
+ <figure><img src="assets/app-store-qr.png" alt="${t('弈境五子棋 App Store 下载二维码|Yijing Gomoku App Store QR code')}" width="148" height="148">
+ <figcaption>${lang==='zh-Hant'?'用 iPhone 掃描下載':t('用 iPhone 扫码下载|Scan with iPhone')}</figcaption></figure>
+ <div>
+ <h3 id="download-title">${t('有空，下一局。|Time for another game?')}</h3>
+ <p class="android-note" hidden>${t('Android 版即将上线|Android version coming soon')}</p>
+ <a class="badge" href="${store}" rel="noreferrer"><img src="assets/app-store-${lang}.svg" alt="${t('在 App Store 下载弈境五子棋|Download Yijing Gomoku on the App Store')}" height="50"></a>
+ </div></div></div></section>`
 }
+module.exports={landing,musicToggle}

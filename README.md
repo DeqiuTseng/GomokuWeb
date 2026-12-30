@@ -1,9 +1,16 @@
 # 弈境五子棋 · GomokuWeb
 
-技术支持入口为 index.html#support。直接打开 index.html，或在本目录运行 `python3 -m http.server 18351 --bind 127.0.0.1`。静态发布物为 12 个 HTML 和 assets/，无运行时脚本、统计或远程字体。简中默认，英文后缀 .en.html，繁中 .zh-Hant.html。纸纹和棋盘来自本项目 Android 资源。
+技术支持入口为 index.html#support。直接打开 index.html，或在本目录运行 `python3 -m http.server 18351 --bind 127.0.0.1`。静态发布物为 12 个 HTML 和 assets/，仅首页使用本地 assets/landing.js，无统计或远程字体。简中默认，英文后缀 .en.html，繁中 .zh-Hant.html。纸纹和棋盘来自本项目 Android 资源。
 
 隐私政策、用户协议正文维护于 documents.cjs。应用外注销指向 privacy.html#delete，各译本保留相同锚点。邮箱只打开邮件客户端，由用户决定是否发送。个人开发者曾求求确认面向中国大陆以外地区发行，应用服务数据存放地为中国北京，两份文档的生效日期为 2026-12-25。日期不表示已上线。
 
 在主仓布局下执行 `python3 catalog.py`，核对 Android 直接运行依赖与 releaseRuntimeClasspath 及 iOS Podfile.lock。新增项需检查用途与维护者。npm install 后运行 `node build.cjs` 和 `node test.cjs`。可用 CHROME 指定浏览器，用 PREVIEW_DIR 指定临时截图目录。繁中由 OpenCC 转换并校正部分用语，发布前人工复核。
 
 当前保留发布前草案标识。发布前完成各发行地区、未成年人保护、留存时限、第三方数据处理与跨境安排审核，实测受理流程及清理策略。核对最终签名包、组件实际调用、素材授权、商店信息和公开链接，再更新草案标识并重新生成。
+
+
+## 下载与背景音乐
+
+- 开发时修改 build.cjs、landing.cjs 和 assets/landing.*，执行 `node build.cjs` 同步三语。运行 `node test.cjs` 验证回归、媒体和下载分流。设置环境变量 LANDING_SHOTS 为输出目录，可生成三语的桌面、iPhone 和 Android 模拟视口截图。
+- 页面以 [App Store 通用地址](https://apps.apple.com/app/id6850765853) 为准。若应用 ID 变化，须同步更新测试和 assets/app-store-qr.png 并从渲染截图验码。本次用 OpenCV 在本机生成 M 级纠错码，四周留四个模块的白边。简中、繁中、英文徽章来自 Apple 官方 [营销资源](https://developer.apple.com/app-store/marketing/guidelines/)，使用工具箱 download-on-the-app-store/black 的 zh-cn、zh-tw、en-us 原始 SVG。
+- 首次访问不加载音乐。开启后单音轨循环，系统音量与浏览器自动播放限制优先。浏览器本地偏好键为 `yijing.home.music`，未授权存储时仅当页生效。网站与 App 的开关相互独立。上线前确认《高山流水（古筝）》录音的网络传播许可。

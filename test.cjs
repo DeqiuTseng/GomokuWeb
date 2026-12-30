@@ -74,5 +74,6 @@ const {chromium}=require('playwright-core'),fs=require('fs')
  }
  }
  console.log(passed+' layouts passed')
+ await require('./test-landing.cjs')(b)
  }finally{await b.close()}
 })()

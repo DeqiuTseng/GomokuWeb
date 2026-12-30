@@ -41,11 +41,15 @@ document.querySelectorAll('video').forEach(v=>{
  let visible=false
  function sync(){
   const src=narrow.matches?v.dataset.small:v.dataset.wide
-  if(!src||motion.matches||navigator.connection?.saveData){v.pause();v.hidden=true;return}
+  if(!src||motion.matches||navigator.connection?.saveData){v.pause();v.classList.remove('playing');return}
   if(!visible){v.pause();return}
-  if(src!==v.getAttribute('src'))v.src=src
+  if(src!==v.getAttribute('src')){
+   v.classList.remove('playing')
+   v.src=src
+  }
   v.muted=true
-  v.play().then(()=>v.hidden=false).catch(()=>v.hidden=true)
+  v.play().then(()=>{if(!v.paused)v.classList.add('playing')})
+   .catch(()=>{if(v.paused)v.classList.remove('playing')})
  }
  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(v)
  narrow.addEventListener('change',sync)
@@ -61,3 +65,58 @@ document.addEventListener('keydown',e=>{
   menu.focus()
  }
 })
+
+// A desktop visitor can scan the code. An iPhone can open the same listing directly.
+const ios=/iPhone|iPad|iPod/.test(navigator.userAgent) ||
+ (navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)
+const android=/Android/i.test(navigator.userAgent)
+if(ios)$('#get-app').href=$('.badge').href
+if(android)$('.android-note').hidden=false
+if(ios||android)$('.store figure').hidden=true
+
+function setupMusic(){
+ const toggle=$('#music'),track=$('.sound audio'),message=$('.sound span')
+ const key='yijing.home.music'
+ let enabled=false,leaving=false,request=0
+ try{enabled=localStorage.getItem(key)==='on'}catch{}
+ track.volume=0.3
+ function setPlaying(playing){
+  toggle.setAttribute('aria-pressed',String(playing))
+ }
+ function pause(){
+  request++
+  track.pause()
+  setPlaying(false)
+ }
+ async function play(){
+  if(!enabled||document.hidden||leaving||!track.paused)return
+  const ticket=++request
+  message.textContent=''
+  if(!track.src||track.error)track.src=track.dataset.source
+  try{
+   await track.play()
+   if(ticket===request)setPlaying(!track.paused)
+  }catch(error){
+   if(ticket!==request)return
+   setPlaying(false)
+   message.textContent=error.name==='NotAllowedError'?toggle.dataset.blocked:toggle.dataset.error
+  }
+ }
+ toggle.addEventListener('click',()=>{
+  enabled=track.paused
+  message.textContent=''
+  if(enabled)play()
+  else pause()
+  try{localStorage.setItem(key,enabled?'on':'off')}catch{}
+ })
+ track.addEventListener('error',()=>{
+  if(!enabled||!track.error)return
+  pause()
+  message.textContent=toggle.dataset.error
+ })
+ track.addEventListener('pause',()=>{if(track.paused)setPlaying(false)})
+ document.addEventListener('visibilitychange',()=>document.hidden?pause():play())
+ window.addEventListener('pagehide',()=>{leaving=true;pause()})
+ window.addEventListener('pageshow',()=>{leaving=false;play()})
+}
+setupMusic()

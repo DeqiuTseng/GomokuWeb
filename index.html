@@ -1,11 +1,28 @@
-<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>弈境五子棋</title><link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/landing.css"><script defer src="assets/landing.js"></script><body><header><strong><a aria-current="page" href="index.html">弈境五子棋</a> </strong><button id="toggle" aria-label="菜单" aria-expanded="false" aria-controls="links">☰</button><nav id="links"><a href="#play">玩法</a><a href="#try">试弈</a><a href="#support">支持</a><a href="index.html" hreflang="zh-Hans" aria-current="page">简</a><a href="index.zh-Hant.html" hreflang="zh-Hant" >繁</a><a href="index.en.html" hreflang="en" >EN</a></nav></header><main><section class="dawn"><video muted playsinline loop preload="none" aria-hidden="true" data-wide="assets/01.mp4" data-small="assets/02.mp4"></video>
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>弈境五子棋</title><link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/landing.css"><script defer src="assets/landing.js"></script><body><header><strong><a aria-current="page" href="index.html">弈境五子棋</a></strong>
+ <button id="toggle" aria-label="菜单" aria-expanded="false" aria-controls="links">☰</button>
+ <nav id="links"><a href="#play">玩法</a><a href="#try">试弈</a><a href="#support">支持</a><a href="index.html" hreflang="zh-Hans" aria-current="page">简</a><a href="index.zh-Hant.html" hreflang="zh-Hant" >繁</a><a href="index.en.html" hreflang="en" >EN</a></nav>
+ <div class="sound">
+ <button id="music" type="button" aria-label="背景音乐" aria-pressed="false" title="背景音乐 · 高山流水（古筝）"
+ data-blocked="点按音符继续播放" data-error="音乐加载失败，点按重试">
+ <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+ <g class="notes"><path d="M8 17V6l12-3v11M8 9l12-3"/><g fill="currentColor"><ellipse cx="5.5" cy="18" rx="2.5" ry="2"/><ellipse cx="17.5" cy="15" rx="2.5" ry="2"/></g></g>
+ <path class="mute" d="M3 3l18 18"/></svg></button>
+ <span aria-live="polite"></span>
+ <audio loop preload="none" data-source="assets/gaoshan_liushui.mp3"></audio></div></header><main><section class="dawn"><video muted playsinline loop preload="none" aria-hidden="true" data-wide="assets/01.mp4" data-small="assets/02.mp4"></video>
  <div><h1>弈境<span>五 子 棋 <img class="seal" src="assets/heading-seal.png" width="78" height="78" alt=""></span></h1>
  <p>山水之间，落子成境。</p>
- <a class="framed primary" href="#try"><svg class="fret" viewBox="0 0 196 48" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke-linecap="square">
-  <path class="surface" d="M9 1H187L195 9V39L187 47H9L1 39V9Z"/>
-  <path d="M4 24V17H12V11H7V14.5H9 M98 4H17V12H11V7H14.5V9"/><path d="M4 24V17H12V11H7V14.5H9 M98 4H17V12H11V7H14.5V9" transform="translate(196 0) scale(-1 1)"/>
-  <path d="M4 24V17H12V11H7V14.5H9 M98 4H17V12H11V7H14.5V9" transform="translate(0 48) scale(1 -1)"/><path d="M4 24V17H12V11H7V14.5H9 M98 4H17V12H11V7H14.5V9" transform="translate(196 48) scale(-1 -1)"/>
- </svg>试下一手<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18m-6-6 6 6 6-6"/></svg></a></div></section>
+ <div class="hero-actions">
+ <a class="framed primary" id="get-app" href="#download"><svg class="fret" viewBox="0 0 162 48" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke-linecap="square">
+  <path class="surface" d="M9 1H153L161 9V39L153 47H9L1 39V9Z"/>
+  <path d="M4 24V17H12V11H7V14.5H9 M81 4H17V12H11V7H14.5V9"/><path d="M4 24V17H12V11H7V14.5H9 M81 4H17V12H11V7H14.5V9" transform="translate(162 0) scale(-1 1)"/>
+  <path d="M4 24V17H12V11H7V14.5H9 M81 4H17V12H11V7H14.5V9" transform="translate(0 48) scale(1 -1)"/><path d="M4 24V17H12V11H7V14.5H9 M81 4H17V12H11V7H14.5V9" transform="translate(162 48) scale(-1 -1)"/>
+ </svg><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>下载 App</a>
+ <a class="framed" href="#try"><svg class="fret" viewBox="0 0 162 48" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke-linecap="square">
+  <path class="surface" d="M9 1H153L161 9V39L153 47H9L1 39V9Z"/>
+  <path d="M4 24V17H12V11H7V14.5H9 M81 4H17V12H11V7H14.5V9"/><path d="M4 24V17H12V11H7V14.5H9 M81 4H17V12H11V7H14.5V9" transform="translate(162 0) scale(-1 1)"/>
+  <path d="M4 24V17H12V11H7V14.5H9 M81 4H17V12H11V7H14.5V9" transform="translate(0 48) scale(1 -1)"/><path d="M4 24V17H12V11H7V14.5H9 M81 4H17V12H11V7H14.5V9" transform="translate(162 48) scale(-1 -1)"/>
+ </svg>试下一手<svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18m-6-6 6 6 6-6"/></svg></a>
+ </div></div></section>
  <section id="play"><div><h2>一方棋盘，五种相遇。</h2>
  <div class="choices"><button aria-pressed="true" data-img="assets/zh-Hans-1.webp"><strong>本地双人</strong><span>与身边的人轮流落子，共用一部设备。</span></button><button aria-pressed="false" data-img="assets/zh-Hans-4.webp"><strong>人机练习</strong><span>从三档难度中选择适合自己的对手。</span></button><button aria-pressed="false" data-img="assets/match.webp"><strong>联网匹配</strong><span>选择自由或禁手规则，与在线棋友对弈。</span></button><button aria-pressed="false" data-img="assets/friend.webp"><strong>朋友约战</strong><span>把房间码发给朋友，约好时间开局。</span></button><button aria-pressed="false" data-img="assets/zh-Hans-3.webp"><strong>残局挑战</strong><span>从关键局面出发，借助提示复盘解法。</span></button></div></div>
  <div class="phone"><img src="assets/zh-Hans-1.webp" alt="本地双人"></div></section>
@@ -28,6 +45,15 @@
    <path d="M2 6H5C11 6 13 18 19 18H22M18.5 14.5 22 18l-3.5 3.5M2 18H5Q7.5 18 10 14.6M14 9.4Q16.5 6 19 6H22M18.5 2.5 22 6l-3.5 3.5"/>
   </svg>
  </button></div></div></section>
- <section class="night"><video muted playsinline loop preload="none" aria-hidden="true" data-wide="assets/03.mp4" data-small="assets/04.mp4"></video><div><h2>每一局，都值得回味。</h2>
- 棋谱回放　·　收藏　·　云端同步</div></section>
- <h2 class="end">有空，下一局。</h2><section id="support"><h2>技术支持</h2><p>遇到问题时，请在邮件中说明手机型号、系统版本和遇到问题的步骤。请勿发送密码或验证码。</p><a href="mailto:deqiutseng@gmail.com">deqiutseng@gmail.com</a></section></main><footer><a aria-current="page" href="index.html">弈境五子棋</a><a  href="privacy.html">隐私政策</a><a  href="terms.html">用户协议</a><a  href="sdklist.html">第三方 SDK 清单</a><a class="delete" href="privacy.html#delete">申请注销账号</a></footer></body></html>
+ <section class="night" id="download" aria-labelledby="download-title"><video muted playsinline loop preload="none" aria-hidden="true" data-wide="assets/03.mp4" data-small="assets/04.mp4"></video>
+ <div class="moon-copy">
+ <h2>每一局，都值得回味。</h2>
+ <p>棋谱回放　·　收藏　·　云端同步</p>
+ <div class="store">
+ <figure><img src="assets/app-store-qr.png" alt="弈境五子棋 App Store 下载二维码" width="148" height="148">
+ <figcaption>用 iPhone 扫码下载</figcaption></figure>
+ <div>
+ <h3 id="download-title">有空，下一局。</h3>
+ <p class="android-note" hidden>Android 版即将上线</p>
+ <a class="badge" href="https://apps.apple.com/app/id6850765853" rel="noreferrer"><img src="assets/app-store-zh-Hans.svg" alt="在 App Store 下载弈境五子棋" height="50"></a>
+ </div></div></div></section><section id="support"><h2>技术支持</h2><p>遇到问题时，请在邮件中说明手机型号、系统版本和遇到问题的步骤。请勿发送密码或验证码。</p><a href="mailto:deqiutseng@gmail.com">deqiutseng@gmail.com</a></section></main><footer><a aria-current="page" href="index.html">弈境五子棋</a><a  href="privacy.html">隐私政策</a><a  href="terms.html">用户协议</a><a  href="sdklist.html">第三方 SDK 清单</a><a class="delete" href="privacy.html#delete">申请注销账号</a></footer></body></html>
