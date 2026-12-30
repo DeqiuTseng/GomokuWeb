@@ -9,6 +9,12 @@
 当前保留发布前草案标识。发布前完成各发行地区、未成年人保护、留存时限、第三方数据处理与跨境安排审核，实测受理流程及清理策略。核对最终签名包、组件实际调用、素材授权、商店信息和公开链接，再更新草案标识并重新生成。
 
 
+## 玩法截图
+
+三种语言分别使用 `assets/modes/{zh-Hans,zh-Hant,en}/` 下的 `local.webp`、`ai.webp`、`match.webp`、`friend.webp` 和 `puzzle.webp`。它们依次对应本地双人、人机练习、联网匹配、朋友约战和残局挑战。
+
+更新时从同一版 iOS 和相同机型截取三语完整屏幕，去除模拟器窗口外框，检查账号信息、房间码和调试标识。当前使用 iPhone 17 Pro 的 1206 × 2622 截图，等比编码为 804 × 1748 WebP。若变更机型比例，需同步调整预览尺寸及测试。运行 `node build.cjs` 和 `node test.cjs` 后逐张复核画面内容，避免只检查文件名。
+
 ## 下载与背景音乐
 
 - 开发时修改 build.cjs、landing.cjs 和 assets/landing.*，执行 `node build.cjs` 同步三语。运行 `node test.cjs` 验证回归、媒体和下载分流。设置环境变量 LANDING_SHOTS 为输出目录，可生成三语的桌面、iPhone 和 Android 模拟视口截图。

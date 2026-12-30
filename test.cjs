@@ -56,9 +56,24 @@ const {chromium}=require('playwright-core'),fs=require('fs')
      if(r.width<44||r.height<44||r.left<0||r.right>width)throw Error('Puzzle target '+f+' '+width)
      if(Math.abs(r.center-controls[0].center)>1||(i&&r.left<controls[i-1].right))throw Error('Puzzle alignment '+f+' '+width)
    }
-   for(const btn of await p.locator('.choices button').all()){
+   const modes=['local','ai','match','friend','puzzle']
+   const choices=await p.locator('.choices button').all()
+   if(choices.length!==modes.length)throw Error('Mode count '+f)
+   for(const [index,btn] of choices.entries()){
      await btn.click()
-     await p.locator('.phone img').evaluate(img=>img.decode())
+     const src=await p.locator('.phone img').evaluate(async (img,mode)=>{
+       await img.decode()
+       const active=document.querySelector('.choices button[aria-pressed=true]')
+       const frame=img.parentElement, rect=img.getBoundingClientRect()
+       const section=document.querySelector('#play').getBoundingClientRect()
+       if(img.alt!==active.querySelector('strong').textContent ||
+          !img.src.endsWith('/modes/'+document.documentElement.lang+'/'+mode+'.webp') ||
+          img.naturalWidth*874!==img.naturalHeight*402 ||
+          Math.abs(frame.clientWidth-rect.width)>1 || Math.abs(frame.clientHeight-rect.height)>1 ||
+          rect.top<section.top || rect.bottom>section.bottom)throw Error('Clipped or wrong mode: '+img.src)
+       return img.getAttribute('src')
+     },modes[index])
+     if(src!==await btn.getAttribute('data-img'))throw Error('Mode source '+f)
    }
    for(let i=0;i<3;i++){
      await p.click('#hint')

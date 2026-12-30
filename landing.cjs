@@ -29,6 +29,7 @@ function musicToggle(t){
 }
 function landing({t,lang,modes,desc}){
  const next=t('换一题|Next puzzle')
+ const previews=['local','ai','match','friend','puzzle'].map(mode=>'assets/modes/'+lang+'/'+mode+'.webp')
  const film=i=>`<video muted playsinline loop preload="none" aria-hidden="true" data-wide="${sources[i]}" data-small="${sources[i+1]}"></video>`
  return `<section class="dawn">${film(0)}
  <div><h1>${t('弈境|Yijing')}<span>${t('五 子 棋|Gomoku')} <img class="seal" src="assets/heading-seal.png" width="78" height="78" alt=""></span></h1>
@@ -38,8 +39,8 @@ function landing({t,lang,modes,desc}){
  <a class="framed" href="#try">${fret(162)}${t('试下一手|Try a move')}<svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18m-6-6 6 6 6-6"/></svg></a>
  </div></div></section>
  <section id="play"><div><h2>${t('一方棋盘，五种相遇。|One board, five ways to play.')}</h2>
- <div class="choices">${modes.map((m,i)=>`<button aria-pressed="${!i}" data-img="assets/${[lang+'-1',lang+'-4','match','friend',lang+'-3'][i]}.webp"><strong>${t(m)}</strong><span>${t(desc[i])}</span></button>`).join('')}</div></div>
- <div class="phone"><img src="assets/${lang}-1.webp" alt="${t(modes[0])}"></div></section>
+ <div class="choices">${modes.map((m,i)=>`<button aria-pressed="${!i}" data-img="${previews[i]}"><strong>${t(m)}</strong><span>${t(desc[i])}</span></button>`).join('')}</div></div>
+ <div class="phone"><img src="${previews[0]}" width="402" height="874" alt="${t(modes[0])}"></div></section>
  <section id="try"><h2>${t('这一手，你会落在哪里？|Where would you play?')}</h2>
  <div class="board" data-games='${JSON.stringify(require('./positions.json'))}'></div>
  <div><p role="status" data-win="${t('五子连珠，漂亮！|Five in a row!')}" data-miss="${t('还差一步，换个位置试试。|Try a different point.')}">${t('执黑先行，一手连成五子。|Play black. Win in one move.')}</p>

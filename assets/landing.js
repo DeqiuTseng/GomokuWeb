@@ -5,7 +5,6 @@ document.querySelectorAll('.choices button').forEach(btn=>btn.onclick=()=>{
  btn.setAttribute('aria-pressed','true')
  phone.src=btn.dataset.img
  phone.alt=btn.firstChild.textContent
- phone.classList.toggle('capture',/friend|match/.test(phone.src))
 })
 const board=$('.board'),games=JSON.parse(board.dataset.games),statusLine=$('[role=status]')
 const start=statusLine.textContent
