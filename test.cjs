@@ -22,7 +22,7 @@ const {chromium}=require('playwright-core'),fs=require('fs')
  await p.locator('summary').first().click()
  await p.locator('details').evaluateAll(ds=>ds.forEach(d=>d.open=true))
  }
- if(!await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&Array.from(document.scripts).every(s=>s.src.endsWith("/assets/landing.js"))&&!document.body.innerText.includes('undefined')))throw Error(f+width)
+ if(!await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&Array.from(document.scripts).every(s=>new URL(s.src).pathname.endsWith("/assets/landing.js"))&&!document.body.innerText.includes('undefined')))throw Error(f+width)
  const links=await p.locator('a').evaluateAll(as=>as.map(a=>a.getAttribute('href')))
  for(const href of links){
    if(href==='mailto:deqiutseng@gmail.com'||href.startsWith('https://'))continue
@@ -64,10 +64,11 @@ const {chromium}=require('playwright-core'),fs=require('fs')
      const src=await p.locator('.phone img').evaluate(async (img,mode)=>{
        await img.decode()
        const active=document.querySelector('.choices button[aria-pressed=true]')
-       const frame=img.parentElement, rect=img.getBoundingClientRect()
+       const frame=img.closest('.phone'), rect=img.getBoundingClientRect()
        const section=document.querySelector('#play').getBoundingClientRect()
        if(img.alt!==active.querySelector('strong').textContent ||
           !img.src.endsWith('/modes/'+document.documentElement.lang+'/'+mode+'.webp') ||
+          img.currentSrc!==img.src.replace(/\.webp$/,'.avif') ||
           img.naturalWidth*874!==img.naturalHeight*402 ||
           Math.abs(frame.clientWidth-rect.width)>1 || Math.abs(frame.clientHeight-rect.height)>1 ||
           rect.top<section.top || rect.bottom>section.bottom)throw Error('Clipped or wrong mode: '+img.src)

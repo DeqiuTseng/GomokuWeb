@@ -29,12 +29,16 @@ async function checkDownloads(browser){
    assert.equal(await p.locator('.store figure').isVisible(),kind==='desktop')
    assert.equal(await p.locator('#music').getAttribute('aria-label'),label)
    assert.equal(await p.locator('#music').getAttribute('aria-pressed'),'false')
+   assert.equal(await p.locator('.night picture').count(),0)
+   await badge.scrollIntoViewIfNeeded()
+   await p.locator('.night picture img').evaluate(img=>img.decode())
+   await p.locator('.store img:visible').evaluateAll(imgs=>Promise.all(imgs.map(i=>i.decode())))
    assert(await p.evaluate(()=>[...document.querySelectorAll('.hero-actions a,#music,.badge')].every(el=>{
     const r=el.getBoundingClientRect()
     return r.left>=0&&r.right<=innerWidth&&r.height>=44&&r.width>=44&&el.scrollWidth<=el.clientWidth
    })))
    assert(await p.evaluate(()=>[...document.querySelectorAll('video')].every(v=>v.paused&&!v.src)))
-   await p.locator('.store img').evaluateAll(imgs=>Promise.all(imgs.map(i=>i.decode())))
+   await p.evaluate(()=>window.scrollTo(0,0))
    if(output)await p.screenshot({fullPage:true,path:path.join(output,kind+'-'+lang+'.png')})
    if(kind!=='phone'){
     await get.click()
@@ -52,6 +56,42 @@ async function checkDownloads(browser){
   await p.close()
  }
  console.log('9 localized download layouts passed, no audio or remote requests before interaction')
+}
+
+async function checkImages(browser){
+ for(const width of [390,1440]){
+  const mobile=width<=700
+  for(const fail of [false,true]){
+   const p=await browser.newPage({viewport:{width,height:874},reducedMotion:'reduce'})
+   p.setDefaultTimeout(5000)
+   const requests=new Set()
+   p.on('request',r=>requests.add(path.basename(r.url())))
+   if(fail)await p.route('**/*.avif',r=>r.abort())
+   const ext=fail?'.webp':'.avif'
+   const loaded=(selector,file)=>p.waitForFunction(([sel,name])=>{
+    const img=document.querySelector(sel)
+    return img?.complete&&img.naturalWidth>0&&img.currentSrc.endsWith('/'+name)
+   },[selector,file+ext])
+   await p.goto(url(''))
+   await loaded('.dawn .scenery img',mobile?'02':'01')
+   await loaded('.phone img','local')
+   assert(![...requests].some(f=>/^0[34]\./.test(f)||(mobile&&f.startsWith('01.'))))
+   if(!fail)assert(![...requests].some(f=>f.endsWith('.webp')))
+   await p.locator('.choices button').nth(2).click()
+   await loaded('.phone img','match')
+   await p.locator('#download').scrollIntoViewIfNeeded()
+   await loaded('.night .scenery img',mobile?'04':'03')
+   await p.setViewportSize({width:mobile?1440:390,height:874})
+   await loaded('.night .scenery img',mobile?'03':'04')
+   await loaded('.dawn .scenery img',mobile?'01':'02')
+   await p.close()
+  }
+ }
+ const p=await browser.newPage({javaScriptEnabled:false})
+ await p.goto(url('')+'#download')
+ await p.locator('.night .scenery img').evaluate(img=>img.decode(),null,{timeout:5000})
+ await p.close()
+ console.log('Responsive AVIF, deferred posters, failed requests, WebP and no-script fallback passed')
 }
 
 async function checkAudio(browser){
@@ -130,6 +170,7 @@ async function checkFilms(browser){
  console.log('Desktop and mobile muted films and still-image fallback passed')
 }
 module.exports=async browser=>{
+ await checkImages(browser)
  await checkDownloads(browser)
  await checkAudio(browser)
  await checkFilms(browser)

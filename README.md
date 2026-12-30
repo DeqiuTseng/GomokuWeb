@@ -20,3 +20,9 @@
 - 开发时修改 build.cjs、landing.cjs 和 assets/landing.*，执行 `node build.cjs` 同步三语。运行 `node test.cjs` 验证回归、媒体和下载分流。设置环境变量 LANDING_SHOTS 为输出目录，可生成三语的桌面、iPhone 和 Android 模拟视口截图。
 - 页面以 [App Store 通用地址](https://apps.apple.com/app/id6850765853) 为准。若应用 ID 变化，须同步更新测试和 assets/app-store-qr.png 并从渲染截图验码。本次用 OpenCV 在本机生成 M 级纠错码，四周留四个模块的白边。简中、繁中、英文徽章来自 Apple 官方 [营销资源](https://developer.apple.com/app-store/marketing/guidelines/)，使用工具箱 download-on-the-app-store/black 的 zh-cn、zh-tw、en-us 原始 SVG。
 - 首次访问不加载音乐。开启后单音轨循环，系统音量与浏览器自动播放限制优先。浏览器本地偏好键为 `yijing.home.music`，未授权存储时仅当页生效。网站与 App 的开关相互独立。上线前确认《高山流水（古筝）》录音的网络传播许可。
+
+## 官网图片交付
+
+四张场景原图与三语玩法截图以 WebP 为回退源。更换源图后运行 `node optimize-images.cjs`，再运行 `node build.cjs` 和 `node test.cjs`。压缩脚本使用带 libaom-av1 的 FFmpeg 生成同尺寸 AVIF，单独运行不会处理视频。AVIF 为有损编码，更新后需目视检查文字、棋盘、水雾与暗部。
+
+首页按 700 px 断点选择横竖版，玩法底纹复用相同图片。月夜区距视口 400 px 时才插入静帧，视频仍沿用可见时播放的策略。浏览器不支持 AVIF 或请求出错时用原 WebP。比较静态画面可开启减少动态效果，并另行检查正常播放。

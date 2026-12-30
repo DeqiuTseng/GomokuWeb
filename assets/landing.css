@@ -16,7 +16,9 @@ nav{gap:2vw}
 section{position:relative;isolation:isolate}
 video{opacity:0;pointer-events:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
 video.playing{opacity:1}
-.dawn,.night{display:flex;align-items:center;min-height:clamp(560px,56.25vw,1050px);background:center/cover url(01.webp);padding-left:9vw}
+.scenery{position:absolute;inset:0;z-index:-2;pointer-events:none}
+.scenery img{display:block;width:100%;height:100%;object-fit:cover}
+.dawn,.night{display:flex;align-items:center;min-height:clamp(560px,56.25vw,1050px);padding-left:9vw}
 .dawn>div{text-align:center}
 h1{font:900 clamp(105px,14vw,240px)/1 'STKaiti','Kaiti SC',KaiTi,serif;color:#181815;transform:rotate(-4deg);width:max-content;margin:0 auto}
 h1 span{display:block;font:600 .21em/1.6 'Songti SC',serif;text-align:right;transform:rotate(4deg)}
@@ -47,7 +49,8 @@ button{color:inherit;cursor:pointer;background:none;font:inherit;border:none}
 .framed:active,#next:active{transform:translateY(1px);opacity:.85}
 h2{font:700 clamp(26px,3.3vw,64px)/1.3 'Songti SC',serif;margin:0 0 .8em}
 h2:after{content:"";display:block;width:3em;height:3px;background:currentColor;border-radius:100%;transform:rotate(-4deg);margin-top:.42em}
-#play,#try{max-width:none;margin:0;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:5vw 10%;gap:4vw;background:linear-gradient(#fffaf0db,#fffaf0ed),url(01.webp) center/cover}
+#play,#try{max-width:none;margin:0;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:5vw 10%;gap:4vw}
+#play .scenery:after{content:"";position:absolute;inset:0;background:linear-gradient(#fffaf0db,#fffaf0ed)}
 .choices button{display:block;text-align:left;width:100%;padding:.7em 10%;position:relative}
 .choices button:before{content:"";position:absolute;width:14px;height:14px;border-radius:50%;background:radial-gradient(at 35% 20%,#fff,#e5d6bf);box-shadow:0 2px 4px #40322066;left:3%;top:39%}
 .choices button[aria-pressed=true]:before{background:radial-gradient(at 35% 20%,#61716d,#061c18)}
@@ -68,7 +71,7 @@ h2:after{content:"";display:block;width:3em;height:3px;background:currentColor;b
 @media(max-width:800px){
  .puzzle-actions .framed{width:100px;height:46px;font-size:17px}
 }
-.night,.night:target{background-image:url(03.webp);min-height:max(45vw,500px);color:#fff7dd;letter-spacing:.07em}
+.night,.night:target{background-color:#123e3c;min-height:max(45vw,500px);color:#fff7dd;letter-spacing:.07em}
 .moon-copy{padding:60px 0 32px;text-shadow:0 1px 6px #03201c}
 .moon-copy p,.store figure,.store h3{margin:0}
 .store{display:flex;align-items:center;gap:clamp(24px,3vw,52px);margin-top:clamp(38px,4vw,72px);letter-spacing:normal}
@@ -88,8 +91,8 @@ footer{padding-bottom:2em}
 @media(max-width:700px){
  header{padding:14px 4%;gap:0}header strong{font-size:16px}nav{font-size:13px;gap:10px}nav a[href^="#"]{display:none}
  .dawn,.night{min-height:165vw;align-items:start;justify-content:center;padding:39vw 0 0}
- .dawn{background-image:url(02.webp)}h1{font-size:24vw}:lang(en) h1{font-size:19vw}
- .night,.night:target{background-image:url(04.webp);padding:44vw 0 0;text-align:center;font-size:14px;min-height:max(165vw,520px)}
+ h1{font-size:24vw}:lang(en) h1{font-size:19vw}
+ .night,.night:target{padding:44vw 0 0;text-align:center;font-size:14px;min-height:max(165vw,520px)}
  .moon-copy{padding:0}
  .store{justify-content:center;margin-top:6vw;gap:6vw}
  .store h3{font-size:clamp(19px,5vw,24px)}

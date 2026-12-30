@@ -1,8 +1,30 @@
 const $=s=>document.querySelector(s)
+// A supported AVIF can still fail to transfer. Let <picture> reselect the
+// matching WebP (including the phone crop) without retrying a broken URL.
+function fallback(img){
+ if(img instanceof HTMLImageElement && img.currentSrc.endsWith('.avif')){
+   img.closest('picture')?.querySelectorAll('source[type="image/avif"]').forEach(s=>s.remove())
+ }
+}
+document.addEventListener('error',event=>fallback(event.target),true)
+document.querySelectorAll('picture img').forEach(img=>{
+ if(img.complete&&!img.naturalWidth)fallback(img)
+})
+const nightTemplate=$('.night template')
+if('IntersectionObserver' in window){
+ const nearNight=new IntersectionObserver(entries=>{
+   if(!entries.some(entry=>entry.isIntersecting))return
+   nearNight.disconnect()
+   nightTemplate.replaceWith(nightTemplate.content)
+ },{rootMargin:'400px 0px'})
+ nearNight.observe($('.night'))
+}else nightTemplate.replaceWith(nightTemplate.content)
 const phone=$('.phone img')
 document.querySelectorAll('.choices button').forEach(btn=>btn.onclick=()=>{
  $('.choices [aria-pressed=true]').setAttribute('aria-pressed','false')
  btn.setAttribute('aria-pressed','true')
+ const source=$('.phone source')
+ if(source)source.srcset=btn.dataset.img.replace(/\.webp$/,'.avif')
  phone.src=btn.dataset.img
  phone.alt=btn.firstChild.textContent
 })
