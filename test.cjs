@@ -41,6 +41,21 @@ const {chromium}=require('playwright-core'),fs=require('fs')
  if(f.startsWith('index') && !await p.locator('#support a[href="mailto:deqiutseng@gmail.com"]').isVisible())throw Error(f+' support')
  if(f.startsWith('index')){
    if(width!==320&&process.env.HOME_SHOTS)await p.screenshot({fullPage:true,path:process.env.HOME_SHOTS+'/'+width+'-'+f+'.png'})
+   await p.locator('h1 img.seal').evaluate(img=>img.decode())
+   await p.locator('.dawn a[href="#try"]').click()
+   if(!p.url().endsWith('#try'))throw Error('Puzzle anchor '+f)
+   const label={'zh-Hans':'换一题','zh-Hant':'換一題',en:'Next puzzle'}[await p.locator('html').getAttribute('lang')]
+   const next=p.getByRole('button',{name:label,exact:true})
+   if(!await next.isVisible()||await next.innerText()||!await next.locator('svg').isVisible())throw Error('Next icon '+f)
+   const controls=await p.locator('.puzzle-actions button').evaluateAll(bs=>bs.map(b=>{
+     const {left,right,width,height,y}=b.getBoundingClientRect()
+     return {left,right,width,height,center:y+height/2}
+   }))
+   if(controls.length!==3||controls[0].width!==controls[1].width)throw Error('Puzzle button sizes '+f)
+   for(const [i,r] of controls.entries()){
+     if(r.width<44||r.height<44||r.left<0||r.right>width)throw Error('Puzzle target '+f+' '+width)
+     if(Math.abs(r.center-controls[0].center)>1||(i&&r.left<controls[i-1].right))throw Error('Puzzle alignment '+f+' '+width)
+   }
    for(const btn of await p.locator('.choices button').all()){
      await btn.click()
      await p.locator('.phone img').evaluate(img=>img.decode())
@@ -51,7 +66,8 @@ const {chromium}=require('playwright-core'),fs=require('fs')
      if(await p.locator('.win').count()!==5)throw Error('win')
      await p.click('#reset')
      if(await p.locator('.win').count())throw Error('reset')
-     await p.click('#next')
+     await next.press('Enter')
+     if(!(await p.locator('#try [role=status]').innerText()).endsWith(((i+1)%3+1)+' / 3'))throw Error('Next puzzle '+f)
    }
  }
  passed++

@@ -8,11 +8,26 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:
 .dawn>div{text-align:center}
 h1{font:900 clamp(105px,14vw,240px)/1 'STKaiti','Kaiti SC',KaiTi,serif;color:#181815;transform:rotate(-4deg);margin:0}
 h1 span{display:block;font:600 .21em/1.6 'Songti SC',serif;text-align:right;transform:rotate(4deg)}
-b{font-size:.75em;border-radius:15%}
+h1 .seal{width:1.1em;height:auto;vertical-align:-.2em;clip-path:inset(4% 2% 3% round 13%)}
 .dawn p,.night{font-size:clamp(20px,2vw,34px);letter-spacing:.12em}
 button{color:inherit;cursor:pointer;background:none;font:inherit;border:none}
-.ink,#reset{display:inline-block;padding:.5em 2em;background:#123932;color:ivory;outline:1px solid #c2a274;outline-offset:-5px;clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px);font-size:1.15em}
-.ink:hover{color:white;background:#255346;text-decoration:none}
+.framed,#next{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0;color:#263b38;line-height:1;touch-action:manipulation}
+.framed{position:relative;isolation:isolate;width:112px;font-size:18px;font-weight:600;white-space:nowrap}
+.fret{position:absolute;inset:0;width:100%;height:100%;z-index:-1;stroke:#a39173;opacity:.65;pointer-events:none}
+.primary{color:#fff8e9}
+.primary .fret{stroke:#d9b56f;opacity:1}
+.primary .surface{fill:#123e3c}
+.dawn .framed{width:196px;gap:12px;font-size:1.15em}
+.puzzle-actions{display:flex;align-items:center;gap:clamp(8px,1.25vw,16px)}
+#next{width:48px;flex:none}
+.framed:focus-visible,#next:focus-visible{outline:2px solid #913622;outline-offset:3px}
+@media(hover:hover){
+ .primary:hover{color:white;text-decoration:none}
+ .primary:hover .surface{fill:#20534c}
+ #reset:hover .fret{opacity:1}
+ #next:hover{color:#a43620}
+}
+.framed:active,#next:active{transform:translateY(1px);opacity:.85}
 h2{font:700 clamp(26px,3.3vw,64px)/1.3 'Songti SC',serif;margin:0 0 .8em}
 h2:after{content:"";display:block;width:3em;height:3px;background:currentColor;border-radius:100%;transform:rotate(-4deg);margin-top:.42em}
 #play,#try{max-width:none;margin:0;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:5vw 10%;gap:4vw;background:linear-gradient(#fffaf0db,#fffaf0ed),url(01.webp) center/cover}
@@ -34,7 +49,9 @@ h2:after{content:"";display:block;width:3em;height:3px;background:currentColor;b
 .black:after,.white:after,.board button:enabled:hover:after{background:radial-gradient(at 35% 24%,#666,#111 47%,#000);box-shadow:1px 3px 4px #371f16aa}
 .board .white:after{background:radial-gradient(at 35% 24%,white,#fff5df 50%,#beaa8a)}
 .win:after,.hint:after,.miss:after{outline:3px solid #aa301c;outline-offset:-3px}
-#reset{background:transparent;color:inherit}
+@media(max-width:800px){
+ .puzzle-actions .framed{width:100px;height:46px;font-size:17px}
+}
 .night{background-image:url(03.webp);min-height:45vw;color:#fff7dd}
 .end,#support,footer{text-align:center;padding:2em 5% 0}
 .end:after{margin:.4em auto}
@@ -57,7 +74,8 @@ footer{padding-bottom:2em}
  .choices span,.choices button:before{display:none}
  .phone{width:60vw;margin-bottom:-48vw}
  .board{width:90vw}
- #try button:not(.board button){padding:9px 18px;font-size:16px}
+ #try>div:last-child{align-self:stretch}
+ .puzzle-actions{justify-content:center;gap:12px}
 }
 #toggle{display:none}
 @media(max-width:700px){
