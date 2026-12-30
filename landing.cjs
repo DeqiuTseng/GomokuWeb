@@ -3,7 +3,7 @@ const scenes=['01-晨雾-电脑','02-晨雾-手机','03-月夜-电脑','04-月�
 const sources=scenes.map((name,i)=>{
  const path='../UI设计/官网/一子入境/即梦首帧/'+name+'.mp4'
  const dest='assets/0'+(i+1)+'.mp4'
- if(fs.existsSync(path) && (!fs.existsSync(dest)||fs.statSync(path).mtimeMs>fs.statSync(dest).mtimeMs))require("child_process").execFileSync("ffmpeg",["-loglevel","error","-y","-i",path,"-an","-c:v","libx264","-crf","23","-movflags","+faststart",dest])
+ if(fs.existsSync(path) && (!fs.existsSync(dest)||fs.statSync(path).mtimeMs>fs.statSync(dest).mtimeMs))require('./loop-video.cjs')(path,dest)
  return fs.existsSync(dest)?dest:''
 })
 // Keep the 8px cut and 4px inset constant across the two button widths.
