@@ -11,6 +11,12 @@ const {chromium}=require('playwright-core'),fs=require('fs')
  for(const f of files){
  await p.goto('file://'+process.cwd()+'/'+f)
  const brand=f.endsWith('.en.html')?'Yijing Gomoku':'弈境五子棋'
+ const checkGoogleLinks=async section=>{
+   for(const topic of ['partner-sites','retention']){
+     const link=section.locator('a[href="https://policies.google.com/technologies/'+topic+'"]')
+     if(await link.count()!==1||!(await link.textContent()).trim())throw Error(f+' missing Google '+topic)
+   }
+ }
  if(!(await p.title()).endsWith(brand)||await p.locator('header strong a').innerText()!==brand)throw Error('Brand mismatch: '+f)
  if(f.startsWith('sdklist')){
  if(await p.locator('details').count()!==require('./catalog.json').length)throw Error(f)
@@ -26,6 +32,9 @@ const {chromium}=require('playwright-core'),fs=require('fs')
  })
  await p.locator('summary').first().click()
  await p.locator('details').evaluateAll(ds=>ds.forEach(d=>d.open=true))
+ for(const [i,row] of require('./catalog.json').entries()){
+   if(['admob','ump'].includes(row[5]))await checkGoogleLinks(p.locator('details').nth(i))
+ }
  }
  if(!await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&Array.from(document.scripts).every(s=>new URL(s.src).pathname.endsWith("/assets/landing.js"))&&!document.body.innerText.includes('undefined')))throw Error(f+width)
  const links=await p.locator('a').evaluateAll(as=>as.map(a=>a.getAttribute('href')))
@@ -37,6 +46,8 @@ const {chromium}=require('playwright-core'),fs=require('fs')
  const suffix=f.slice(f.indexOf('.'))
  if(f.startsWith('sdklist')&&!links.includes('privacy'+suffix+'#ads'))throw Error(f+' ad policy link')
  if(f.startsWith('privacy')){
+   await checkGoogleLinks(p.locator('#ads'))
+   if(!(await p.locator('#scope').innerText()).includes('2027'))throw Error(f+' missing update date')
    const ads=await p.locator('#ads').innerText()
    const report={'zh-Hans':'举报不当广告','zh-Hant':'檢舉不當廣告',en:'Report inappropriate ad'}[await p.locator('html').getAttribute('lang')]
    const revocation={'zh-Hans':'隐私与安全性','zh-Hant':'隱私權與安全性',en:'Privacy & Security'}[await p.locator('html').getAttribute('lang')]

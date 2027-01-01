@@ -1,5 +1,5 @@
 const fs=require('fs'),tw=require('opencc-js').Converter({from:'cn',to:'tw'}),catalog=require('./catalog.json')
-const {contact,privacy,terms}=require('./documents.cjs')
+const {contact,privacy,terms,googleData,googleRetention}=require('./documents.cjs')
 const {landing,musicToggle}=require('./landing.cjs')
 const pages=['index','privacy','sdklist','terms']
 for(const lang of ['zh-Hans','zh-Hant','en']){
@@ -23,7 +23,8 @@ for(const lang of ['zh-Hans','zh-Hant','en']){
  const list=platform=>'<h2 id="'+platform+'">'+platform+'</h2>'+catalog.filter(r=>r[0]===platform).map(([os,n,v,org,url,k])=>{
  const [purpose,scene,data]=use[k].map(t)
  const sharing=k==='admob'||k==='ump'?'SDK 通过网络与 Google 通信|The SDK communicates with Google over the network':k==='net'?'应用向业务服务器发送|App requests to the game server':'本机处理，未配置向组件作者上传|On device. No upload to component authors configured'
- const values=[n,org,v,purpose,scene,t(sharing),data,os,'<a href="'+url+'" rel="noreferrer">'+url+'</a>']
+ const policyLinks=k==='admob'||k==='ump'?'<br>'+t(googleData)+'<br>'+t(googleRetention):''
+ const values=[n,org,v,purpose,scene,t(sharing)+policyLinks,data,os,'<a href="'+url+'" rel="noreferrer">'+url+'</a>']
  return '<details><summary>'+n+' <small>'+v+'</small></summary><dl>'+['第三方名称|Component','服务提供方或维护组织|Provider or maintainer','版本|Version','用途|Purpose','使用场景|When used','共享方式|Sharing','处理的信息|Information processed','客户端|Client','官方项目或文档|Project or documentation'].map((s,i)=>'<dt>'+t(s)+'</dt><dd>'+values[i]+'</dd>').join('')+'</dl></details>'}).join('')
  const modes=['本地双人|Pass and play','人机练习|Play the computer','联网匹配|Online matches','朋友约战|Private rooms','残局挑战|Puzzles']
  const desc=['与身边的人轮流落子，共用一部设备。|Take turns on one device.','从三档难度中选择适合自己的对手。|Choose from three difficulty levels.','选择自由或禁手规则，与在线棋友对弈。|Match under freestyle or forbidden-move rules.','把房间码发给朋友，约好时间开局。|Share a room code with a friend.','从关键局面出发，借助提示复盘解法。|Find the next move with hints and solutions.']
