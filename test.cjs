@@ -17,6 +17,9 @@ const {chromium}=require('playwright-core'),fs=require('fs')
  const entries=await p.locator('details').evaluateAll(ds=>ds.map(d=>Array.from(d.querySelectorAll('dd'),x=>x.textContent.trim())))
  require('./catalog.json').forEach(([os,name,version,owner,url],i)=>{
    const row=entries[i]
+   const kind=require('./catalog.json')[i][5]
+   if(kind==='admob'&&(!row[4].includes('ATT')||!row[4].includes('UMP')||!row.join(' ').includes('IDFA')))throw Error(f+' missing tracking conditions')
+   if(kind==='ump'&&(!row[4].includes('ATT')||row.join(' ').includes('IDFA')))throw Error(f+' UMP scope')
    if(row.length!==9||row.some(v=>!v)||row[0]!==name||row[1]!==owner||row[2]!==version||row[7]!==os||row[8]!==url||!url.startsWith('https://'))throw Error(f+' '+name)
    if(['admob','ump'].includes(require('./catalog.json')[i][5]) &&
       (os!=='iOS'||!row[4].includes('1.1.0')||!row[5].includes('Google')))throw Error(f+' Google disclosure '+name)
@@ -36,7 +39,9 @@ const {chromium}=require('playwright-core'),fs=require('fs')
  if(f.startsWith('privacy')){
    const ads=await p.locator('#ads').innerText()
    const report={'zh-Hans':'举报不当广告','zh-Hant':'檢舉不當廣告',en:'Report inappropriate ad'}[await p.locator('html').getAttribute('lang')]
-   for(const term of ['iOS 1.1.0','Android 1.0.0','AdMob','IDFA','UMP',report])if(!ads.includes(term))throw Error(f+' missing '+term)
+   const revocation={'zh-Hans':'隐私与安全性','zh-Hant':'隱私權與安全性',en:'Privacy & Security'}[await p.locator('html').getAttribute('lang')]
+   if(/不请求访问广告标识符|不請求訪問廣告標識符|does not request access to the advertising identifier/.test(ads))throw Error(f+' stale IDFA statement')
+   for(const term of [revocation,'ATT','iOS 1.1.0','Android 1.0.0','AdMob','IDFA','UMP',report])if(!ads.includes(term))throw Error(f+' missing '+term)
  }
  for(const page of ['privacy','terms','sdklist'])if(!links.includes(page+suffix))throw Error(f+' missing '+page)
  if(!links.includes('privacy'+suffix+'#delete'))throw Error(f+' deletion link')

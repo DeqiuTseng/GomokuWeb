@@ -3,12 +3,12 @@ const {contact,privacy,terms}=require('./documents.cjs')
 const {landing,musicToggle}=require('./landing.cjs')
 const pages=['index','privacy','sdklist','terms']
 for(const lang of ['zh-Hans','zh-Hant','en']){
- const t=s=>lang==='en'?s.split('|')[1]:lang==='zh-Hant'?tw(s.split('|')[0]).replaceAll('舉報不當廣告','檢舉不當廣告').replaceAll('反饋與支持','回饋與支援').replaceAll('設置與幫助','設定與說明').replaceAll('用戶協議','使用者協議').replaceAll('用戶','使用者').replaceAll('賬號','帳號').replaceAll('登錄','登入').replaceAll('郵箱','信箱').replaceAll('視頻','影片').replaceAll('「註銷帳號」','「刪除帳號」'):s.split('|')[0]
+ const t=s=>lang==='en'?s.split('|')[1]:lang==='zh-Hant'?tw(s.split('|')[0]).replaceAll('iOS「設置」→「隱私與安全性」→「跟蹤」','iOS「設定」→「隱私權與安全性」→「追蹤」').replaceAll('舉報不當廣告','檢舉不當廣告').replaceAll('反饋與支持','回饋與支援').replaceAll('設置與幫助','設定與說明').replaceAll('用戶協議','使用者協議').replaceAll('用戶','使用者').replaceAll('賬號','帳號').replaceAll('登錄','登入').replaceAll('郵箱','信箱').replaceAll('視頻','影片').replaceAll('「註銷帳號」','「刪除帳號」'):s.split('|')[0]
  const file=(i,l=lang)=>pages[i]+(l==='zh-Hans'?'':'.'+l)+'.html'
  const names=['弈境五子棋|Yijing Gomoku','隐私政策|Privacy policy','第三方 SDK 清单|Third-party SDKs','用户协议|Terms of Use'].map(t)
  const use={
- admob:['Google AdMob 非个性化开屏广告、投放统计和反欺诈|Google AdMob non-personalized app open ads, measurement and fraud prevention','iOS 1.1.0 冷启动，允许请求广告时|Eligible cold launches on iOS 1.1.0','IP 地址及推断的大致位置、设备标识符、广告展示与互动、应用交互、崩溃和性能诊断|IP address and inferred coarse location, device identifiers, ad impressions and interactions, app activity, crash and performance diagnostics'],
- ump:['Google 用户消息平台（UMP）管理隐私选择|Google User Messaging Platform (UMP) for privacy choices','iOS 1.1.0 启动或打开广告隐私选项时|At launch or when opening advertising privacy options on iOS 1.1.0','IP 地址及大致位置、同意状态、表单交互和性能数据|IP address and coarse location, consent status, form interactions and performance data'],
+ admob:['Google AdMob 非个性化开屏广告、跨应用效果衡量和反欺诈|Google AdMob non-personalized app open ads, cross-app measurement and fraud prevention','iOS 1.1.0 后续普通冷启动，ATT 已授权且 UMP 允许请求广告，当次未弹出授权提示|Later ordinary cold launches of iOS 1.1.0 with ATT authorization, UMP permission to request ads and no permission prompt','IP 地址及推断的大致位置、设备标识符（含 IDFA）、广告展示与互动、应用交互、崩溃和性能诊断|IP address and inferred coarse location, device identifiers (including IDFA), ad impressions and interactions, app activity, crash and performance diagnostics'],
+ ump:['Google 用户消息平台（UMP）管理隐私选择|Google User Messaging Platform (UMP) for privacy choices','iOS 1.1.0 启动或打开广告隐私选项时，即使未获 ATT 授权也可能运行|At launch or when opening advertising privacy options on iOS 1.1.0, even without ATT authorization','IP 地址及大致位置、同意状态、表单交互和性能数据|IP address and coarse location, consent status, form interactions and performance data'],
  ui:['界面与动画|Interface and animation','浏览页面或切换列表|Browsing screens and lists','视图、动画和交互状态|Views, animations and interaction state'],
  keyboard:['键盘适配|Keyboard layout','表单输入|Using forms','输入焦点与键盘尺寸|Focus and keyboard dimensions'],
  db:['本机存储|Local storage','保存与回放棋谱|Saving and replaying games','棋谱、续局与进度|Records, unfinished games and progress'],

@@ -13,6 +13,8 @@
 
 三语隐私政策中的 `#ads` 随该版本发布生效。SDK 清单按 iOS Podfile.lock 列出 Google Mobile Ads 与 UMP，Android 仍按默认无广告发行配置校验。发布前对照最终包、地区隐私消息、数据流和 App Store 标签。校验脚本会检查三语锚点、平台归属、数据共享与举报文案。
 
+广告段落位于 documents.cjs 的 ads，第三方清单位于 build.cjs 的 admob 和 ump。UMP 可先运行，启动广告须同时满足 ATT 已授权及 UMP 允许请求。改动后重新生成并检查三语页面、撤销路径与 SDK 条目。发布前确认线上版本与候选包一致。
+
 ## 玩法截图
 
 三种语言分别使用 `assets/modes/{zh-Hans,zh-Hant,en}/` 下的 `local.webp`、`ai.webp`、`match.webp`、`friend.webp` 和 `puzzle.webp`。它们依次对应本地双人、人机练习、联网匹配、朋友约战和残局挑战。
