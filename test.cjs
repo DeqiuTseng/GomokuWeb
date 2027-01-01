@@ -18,6 +18,8 @@ const {chromium}=require('playwright-core'),fs=require('fs')
  require('./catalog.json').forEach(([os,name,version,owner,url],i)=>{
    const row=entries[i]
    if(row.length!==9||row.some(v=>!v)||row[0]!==name||row[1]!==owner||row[2]!==version||row[7]!==os||row[8]!==url||!url.startsWith('https://'))throw Error(f+' '+name)
+   if(['admob','ump'].includes(require('./catalog.json')[i][5]) &&
+      (os!=='iOS'||!row[4].includes('1.1.0')||!row[5].includes('Google')))throw Error(f+' Google disclosure '+name)
  })
  await p.locator('summary').first().click()
  await p.locator('details').evaluateAll(ds=>ds.forEach(d=>d.open=true))
@@ -30,6 +32,12 @@ const {chromium}=require('playwright-core'),fs=require('fs')
    if(!files.includes(file||f)||(hash&&!fs.readFileSync(file||f,'utf8').includes('id="'+hash+'"')))throw Error(href)
  }
  const suffix=f.slice(f.indexOf('.'))
+ if(f.startsWith('sdklist')&&!links.includes('privacy'+suffix+'#ads'))throw Error(f+' ad policy link')
+ if(f.startsWith('privacy')){
+   const ads=await p.locator('#ads').innerText()
+   const report={'zh-Hans':'举报不当广告','zh-Hant':'檢舉不當廣告',en:'Report inappropriate ad'}[await p.locator('html').getAttribute('lang')]
+   for(const term of ['iOS 1.1.0','Android 1.0.0','AdMob','IDFA','UMP',report])if(!ads.includes(term))throw Error(f+' missing '+term)
+ }
  for(const page of ['privacy','terms','sdklist'])if(!links.includes(page+suffix))throw Error(f+' missing '+page)
  if(!links.includes('privacy'+suffix+'#delete'))throw Error(f+' deletion link')
  if(/^(terms|privacy)/.test(f)){

@@ -17,7 +17,9 @@ for name,ver,owner,repo,kind in [
  url='https://developer.android.com/jetpack/androidx/releases/'+repo if owner=='Google' else 'https://github.com/'+owner+'/'+repo
  assert ver in v or ':'+ver+'"' in lib
  rows.append(['Android',name,v.get(ver,ver),owner,url,kind])
-# Verify the published versions against the resolved release configuration.
+# The default Android release uses gradle.lockfile. Its optional ad variant
+# has a separate dependency lock. Never hide new unconditional dependencies.
+lib=re.sub(r'(?m)^    if \(admobEnabled\) \{\n(?:        implementation\("com\.google\.android\.(?:gms:play-services-ads|ump:user-messaging-platform):[0-9.]+"\)\n)+    \}$','',lib)
 aliases = {key.replace('-', '.'): module for key, module in re.findall(
  r'^(\S+) = \{ module = "([^"]+)"', (android/'gradle/libs.versions.toml').read_text(), re.M)}
 direct = {aliases[x[5:]] if x.startswith('libs.') else x.strip('"').rsplit(':',1)[0]
@@ -41,8 +43,16 @@ for module, row in zip(modules, rows):
 pods=dict(re.findall(r"pod '([^/']+)(?:/[^']+)?', :git => 'https://github.com/(.+?)\.git'",(ios/'Podfile').read_text()))
 pods.update(MarqueeLabel='cbpowell/MarqueeLabel',SDCycleScrollView='gsdios/SDCycleScrollView')
 versions=dict(re.findall(r'^  - ([^ /]+)(?:/\S+)? \(([0-9.]+)\)',(ios/'Podfile.lock').read_text(),re.M))
-assert pods.keys()==versions.keys(),pods.keys()^versions.keys()
+google={
+ 'Google-Mobile-Ads-SDK':('https://developers.google.com/admob/ios/privacy/data-disclosure','admob'),
+ 'GoogleUserMessagingPlatform':('https://developers.google.com/admob/ios/privacy','ump'),
+}
+assert pods.keys()|google.keys()==versions.keys(),(pods.keys()|google.keys())^versions.keys()
 for name,ver in sorted(versions.items()):
+ if name in google:
+  url,kind=google[name]
+  rows.append(['iOS',name,ver,'Google',url,kind])
+  continue
  repo=pods[name]
  kind={'Alamofire':'net','Moya':'net','GRDB.swift':'db','DeviceKit':'device','Localize-Swift':'lang','JLRoutes':'route','SDWebImage':'image','SwiftyJSON':'json','UICKeyChainStore':'key','JKSwiftExtension':'task'}.get(name,'keyboard' if name.startswith('IQ') else 'ui')
  rows.append(['iOS',name,ver,repo.split('/')[0],'https://github.com/'+repo,kind])
